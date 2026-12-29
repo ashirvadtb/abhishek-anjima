@@ -13,6 +13,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 60);
+    fn(); // the page may open already scrolled (refresh, #details link)
     window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
@@ -25,8 +26,6 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const markColor = scrolled ? "var(--blush)" : "var(--ivory)";
-  const ampColor = scrolled ? "var(--sand)" : "rgba(251,251,246,0.85)";
   const iconColor = scrolled ? "var(--ink)" : "var(--ivory)";
   const linkColor = scrolled ? "var(--ink-mid)" : "var(--ivory)";
 
@@ -50,21 +49,23 @@ export default function Navbar() {
           scrolled ? "h-16 md:h-[4.25rem]" : "h-20 md:h-24"
         }`}
       >
+        {/* Hidden at the top of the page, where the hero already shows the names */}
         <a
           href="#"
-          className="font-serif tracking-[0.04em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="font-serif tracking-[0.04em] transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           style={{
-            color: markColor,
+            visibility: scrolled ? "visible" : "hidden",
+            opacity: scrolled ? 1 : 0,
+            color: "var(--blush)",
             fontSize: "clamp(1.15rem, 2vw, 1.4rem)",
             fontWeight: 400,
-            textShadow: scrolled ? "none" : "0 1px 14px rgba(35,37,28,0.35)",
             outlineColor: "var(--blush)",
           }}
         >
           {wedding.groom}
           <span
             className="mx-1.5 font-serif italic text-sm"
-            style={{ color: ampColor }}
+            style={{ color: "var(--sand)" }}
           >
             &amp;
           </span>

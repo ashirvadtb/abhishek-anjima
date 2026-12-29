@@ -106,7 +106,7 @@ export default function Hero() {
       </div>
 
       {/* Invitation block */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-24 sm:pt-[5.5rem] md:pt-28 lg:pt-32">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-10 md:pt-28 lg:pt-32">
         <div className="max-w-[20rem] md:max-w-xl lg:max-w-2xl">
           <div className="inline-flex items-center gap-3 mb-3 md:mb-5">
             <span
@@ -167,14 +167,10 @@ export default function Hero() {
 
       {/* CTA — centered on mobile, clear of browser chrome / home indicator */}
       <div
-        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-4"
-        style={{
-          paddingBottom:
-            "max(1.5rem, calc(1rem + env(safe-area-inset-bottom, 0px)))",
-        }}
+        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-10 pt-4 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))] md:pb-[max(1.5rem,calc(1rem+env(safe-area-inset-bottom,0px)))]"
       >
         {/* Phones: just above the button */}
-        <div className="md:hidden mb-6">{countdown}</div>
+        <div className="md:hidden mb-4">{countdown}</div>
         <div className="flex justify-center md:justify-start">
           <a
             href="#details"
