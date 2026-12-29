@@ -78,7 +78,7 @@ export default function Hero() {
           </div>
 
           <h1
-            className="font-serif mb-5 sm:mb-7 md:mb-10"
+            className="font-serif w-fit text-center mb-5 sm:mb-7 md:mb-10"
             style={{
               color: "var(--ink-soft)",
               fontWeight: 300,
@@ -97,7 +97,6 @@ export default function Hero() {
                 fontSize: "clamp(1rem, 2.2vw, 1.75rem)",
                 color: "var(--blush)",
                 fontWeight: 400,
-                letterSpacing: "0.08em",
               }}
               aria-hidden="true"
             >
@@ -112,7 +111,12 @@ export default function Hero() {
           </h1>
 
           <div
-            className="grid grid-cols-4 gap-2.5 sm:gap-4 md:gap-8 max-w-sm md:max-w-md"
+            className="grid grid-cols-4 max-w-sm md:max-w-md rounded-2xl py-3 md:py-4 text-center"
+            style={{
+              background: "rgba(47,50,38,0.62)",
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
+            }}
             role="timer"
             aria-live="polite"
             aria-label="Countdown to the wedding"
@@ -123,10 +127,7 @@ export default function Hero() {
                 className="min-w-0 relative"
                 style={
                   i > 0
-                    ? {
-                        borderLeft: "1px solid rgba(107,117,71,0.35)",
-                        paddingLeft: "0.55rem",
-                      }
+                    ? { borderLeft: "1px solid rgba(255,255,255,0.28)" }
                     : undefined
                 }
               >
@@ -134,16 +135,15 @@ export default function Hero() {
                   className="block font-serif tabular-nums leading-none tracking-tight"
                   style={{
                     fontSize: "clamp(1.2rem, 3.2vw, 2.5rem)",
-                    color: "var(--ink-soft)",
-                    fontWeight: 400,
-                    textShadow: "0 1px 12px rgba(251,251,246,0.55)",
+                    color: "#ffffff",
+                    fontWeight: 500,
                   }}
                 >
                   {pad(v)}
                 </span>
                 <span
-                  className="mt-1.5 md:mt-2 block text-[0.5rem] md:text-[0.58rem] tracking-[0.18em] uppercase font-medium"
-                  style={{ color: "var(--ink-mid)", opacity: 0.7 }}
+                  className="mt-1.5 md:mt-2 block text-[0.56rem] md:text-[0.62rem] tracking-[0.18em] uppercase font-medium"
+                  style={{ color: "rgba(255,255,255,0.92)" }}
                 >
                   {l}
                 </span>

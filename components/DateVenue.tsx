@@ -1,6 +1,8 @@
 "use client";
+import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { wedding } from "@/lib/config";
+import { googleCalendarUrl, ICS_PATH } from "@/lib/calendar";
 
 function Fade({
   children,
@@ -33,10 +35,18 @@ export default function DateVenue() {
   // Map column: wedding venue map if set, otherwise the reception venue map
   const mapEmbed = ev.mapEmbed || rv.mapEmbed;
   const mapLink = ev.mapEmbed ? ev.mapLink : rv.mapLink;
-  const calStart = wedding.weddingDateTime.replace(/[-:]/g, "");
-  const calEnd = wedding.weddingEndDateTime.replace(/[-:]/g, "");
-  const location = [ev.venue, ev.address].filter(Boolean).join(", ");
-  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${ev.title} - ${wedding.groom} & ${wedding.bride}`)}&dates=${calStart}/${calEnd}&details=${encodeURIComponent(wedding.seo.description)}&location=${encodeURIComponent(location)}`;
+
+  // iPhone / iPad open an .ics link in their own "Add Event" screen.
+  // Android and desktop use the Google Calendar link.
+  const [isIOS, setIsIOS] = useState(false);
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setIsIOS(
+      /iPhone|iPad|iPod/.test(ua) ||
+        // iPadOS identifies itself as a Mac
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+    );
+  }, []);
 
   return (
     <section
@@ -86,8 +96,8 @@ export default function DateVenue() {
                   {wedding.malayalamDate && <> &nbsp;·&nbsp; {wedding.malayalamDate}</>}
                 </p>
                 <a
-                  href={calUrl}
-                  target="_blank"
+                  href={isIOS ? ICS_PATH : googleCalendarUrl}
+                  target={isIOS ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 mt-6 px-5 py-3 rounded-xl border border-[var(--coral)]/30 bg-[var(--coral)]/10 text-xs md:text-sm tracking-widest uppercase hover:bg-[var(--coral)]/20 hover:border-[var(--coral)]/50 transition-all w-full md:w-auto"
                   style={{ color: "var(--coral)" }}
