@@ -119,13 +119,13 @@ export const wedding = {
       aspect: "portrait",
     },
     {
-      src: "/images/aa-10.jpg",
+      src: "/images/hero-picnic.jpg",
       alt: "Abhishek & Anjima — Picnic in the Meadow",
       aspect: "portrait",
     },
   ],
 
   // Hero & cover photos
-  heroImage: "/images/aa-10.jpg",
+  heroImage: "/images/hero-picnic.jpg",
   coupleImage: "/images/aa-12.jpg",
 };

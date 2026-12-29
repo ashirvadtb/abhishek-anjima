@@ -36,13 +36,13 @@ export default function DateVenue() {
   const mapEmbed = ev.mapEmbed || rv.mapEmbed;
   const mapLink = ev.mapEmbed ? ev.mapLink : rv.mapLink;
 
-  // iPhone / iPad open an .ics link in their own "Add Event" screen.
-  // Android and desktop use the Google Calendar link.
-  const [isIOS, setIsIOS] = useState(false);
+  // Phones and tablets get an .ics file, which opens in the installed calendar
+  // app. Computers use the Google Calendar website.
+  const [isPhone, setIsPhone] = useState(false);
   useEffect(() => {
     const ua = navigator.userAgent;
-    setIsIOS(
-      /iPhone|iPad|iPod/.test(ua) ||
+    setIsPhone(
+      /iPhone|iPad|iPod|Android/.test(ua) ||
         // iPadOS identifies itself as a Mac
         (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
     );
@@ -96,8 +96,8 @@ export default function DateVenue() {
                   {wedding.malayalamDate && <> &nbsp;·&nbsp; {wedding.malayalamDate}</>}
                 </p>
                 <a
-                  href={isIOS ? ICS_PATH : googleCalendarUrl}
-                  target={isIOS ? undefined : "_blank"}
+                  href={isPhone ? ICS_PATH : googleCalendarUrl}
+                  target={isPhone ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 mt-6 px-5 py-3 rounded-xl border border-[var(--coral)]/30 bg-[var(--coral)]/10 text-xs md:text-sm tracking-widest uppercase hover:bg-[var(--coral)]/20 hover:border-[var(--coral)]/50 transition-all w-full md:w-auto"
                   style={{ color: "var(--coral)" }}

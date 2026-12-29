@@ -17,7 +17,7 @@ const event = {
 
 export const ICS_PATH = "/wedding.ics";
 
-/** Opens the Google Calendar app on most Android phones, the website elsewhere */
+/** Used on computers; phones open the .ics file instead */
 export const googleCalendarUrl =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   `&text=${encodeURIComponent(event.title)}` +

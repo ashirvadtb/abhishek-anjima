@@ -18,19 +18,67 @@ function getTime(target: string) {
 }
 
 export default function Hero() {
-  const [t, setT] = useState(getTime(wedding.weddingDateTime));
+  // Starts empty: the page is pre-built, so a time rendered on the server would
+  // never match the visitor's clock and React would report a hydration error.
+  const [t, setT] = useState<ReturnType<typeof getTime> | null>(null);
 
   useEffect(() => {
-    const id = setInterval(() => setT(getTime(wedding.weddingDateTime)), 1000);
+    const tick = () => setT(getTime(wedding.weddingDateTime));
+    tick();
+    const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
 
   const units = [
-    { v: t.d, l: "Days" },
-    { v: t.h, l: "Hours" },
-    { v: t.m, l: "Min" },
-    { v: t.s, l: "Sec" },
+    { v: t?.d, l: "Days" },
+    { v: t?.h, l: "Hours" },
+    { v: t?.m, l: "Min" },
+    { v: t?.s, l: "Sec" },
   ];
+
+  const countdown = (
+    <div
+      className="grid grid-cols-4 w-full max-w-sm md:max-w-md mx-auto md:mx-0 text-center"
+      style={{
+        // Deep forest green, darker than the site's olive so it reads over the
+        // tree; the light glow lifts it off the leaves and branches
+        color: "#1c3410",
+        textShadow:
+          "0 0 3px rgba(251,251,246,0.85), 0 0 10px rgba(251,251,246,0.75), 0 0 22px rgba(251,251,246,0.6)",
+      }}
+      role="timer"
+      aria-live="polite"
+      aria-label="Countdown to the wedding"
+    >
+      {units.map(({ v, l }, i) => (
+        <div
+          key={l}
+          className="min-w-0 relative"
+          style={
+            i > 0
+              ? { borderLeft: "1px solid rgba(28,52,16,0.35)" }
+              : undefined
+          }
+        >
+          <span
+            className="block font-serif lining-nums tabular-nums leading-none tracking-tight"
+            style={{
+              fontSize: "clamp(1.9rem, 3.6vw, 2.9rem)",
+              fontWeight: 600,
+            }}
+          >
+            {v === undefined ? "--" : pad(v)}
+          </span>
+          <span
+            className="mt-1.5 md:mt-2 block text-[0.62rem] md:text-[0.7rem] tracking-[0.16em] uppercase"
+            style={{ fontWeight: 700 }}
+          >
+            {l}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <section
@@ -78,7 +126,7 @@ export default function Hero() {
           </div>
 
           <h1
-            className="font-serif w-fit text-center mb-5 sm:mb-7 md:mb-10"
+            className="font-serif w-fit text-center"
             style={{
               color: "var(--ink-soft)",
               fontWeight: 300,
@@ -110,46 +158,8 @@ export default function Hero() {
             </span>
           </h1>
 
-          <div
-            className="grid grid-cols-4 max-w-sm md:max-w-md rounded-2xl py-3 md:py-4 text-center"
-            style={{
-              background: "rgba(47,50,38,0.62)",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
-            role="timer"
-            aria-live="polite"
-            aria-label="Countdown to the wedding"
-          >
-            {units.map(({ v, l }, i) => (
-              <div
-                key={l}
-                className="min-w-0 relative"
-                style={
-                  i > 0
-                    ? { borderLeft: "1px solid rgba(255,255,255,0.28)" }
-                    : undefined
-                }
-              >
-                <span
-                  className="block font-serif tabular-nums leading-none tracking-tight"
-                  style={{
-                    fontSize: "clamp(1.2rem, 3.2vw, 2.5rem)",
-                    color: "#ffffff",
-                    fontWeight: 500,
-                  }}
-                >
-                  {pad(v)}
-                </span>
-                <span
-                  className="mt-1.5 md:mt-2 block text-[0.56rem] md:text-[0.62rem] tracking-[0.18em] uppercase font-medium"
-                  style={{ color: "rgba(255,255,255,0.92)" }}
-                >
-                  {l}
-                </span>
-              </div>
-            ))}
-          </div>
+          {/* Larger screens: under the names, where it stays clear of the couple */}
+          <div className="hidden md:block mt-10">{countdown}</div>
         </div>
       </div>
 
@@ -163,6 +173,8 @@ export default function Hero() {
             "max(1.5rem, calc(1rem + env(safe-area-inset-bottom, 0px)))",
         }}
       >
+        {/* Phones: just above the button */}
+        <div className="md:hidden mb-6">{countdown}</div>
         <div className="flex justify-center md:justify-start">
           <a
             href="#details"
