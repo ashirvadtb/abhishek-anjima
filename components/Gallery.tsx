@@ -20,6 +20,11 @@ import { wedding } from "@/lib/config";
 type GalleryItem = (typeof wedding.gallery)[number];
 
 const AUTOPLAY_MS = 2800;
+
+// The carousel and the lightbox must share these so both request the same
+// optimised file: tapping a photo then reuses the one already downloaded.
+const PHOTO_SIZES = "(max-width: 768px) 86vw, 540px";
+const PHOTO_QUALITY = 75;
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
 const headerVariants = {
@@ -115,7 +120,12 @@ function ProgressDot({
 export default function Gallery() {
   const photos = wedding.gallery;
   const len = photos.length;
-  const slides = photos.map((g) => ({ src: g.src, alt: g.alt }));
+  const slides = photos.map((g) => ({
+    src: g.src,
+    alt: g.alt,
+    width: g.width,
+    height: g.height,
+  }));
 
   const [active, setActive] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -377,6 +387,28 @@ export default function Gallery() {
         close={() => setLightboxOpen(false)}
         slides={slides}
         index={lightboxIdx}
+        render={{
+          slide: ({ slide, rect }) => {
+            if (!("src" in slide) || !slide.width || !slide.height) return null;
+            const width = Math.min(
+              rect.width,
+              (rect.height * slide.width) / slide.height
+            );
+            return (
+              <Image
+                src={slide.src}
+                alt={slide.alt ?? ""}
+                width={slide.width}
+                height={slide.height}
+                sizes={PHOTO_SIZES}
+                quality={PHOTO_QUALITY}
+                loading="eager"
+                draggable={false}
+                style={{ width, height: "auto" }}
+              />
+            );
+          },
+        }}
         controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
         styles={{
           container: { backgroundColor: "rgba(20, 16, 14, 0.92)" },
@@ -501,8 +533,8 @@ function CoverSlide({
           alt={item.alt}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 86vw, 540px"
-          quality={90}
+          sizes={PHOTO_SIZES}
+          quality={PHOTO_QUALITY}
           priority={index < 2}
         />
       </motion.div>

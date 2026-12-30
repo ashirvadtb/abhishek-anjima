@@ -6,6 +6,9 @@ const nextConfig = {
       { protocol: "https", hostname: "**.cloudinary.com" },
     ],
     formats: ["image/avif", "image/webp"],
+    // Keep optimised photos cached for 30 days (default is only 60 seconds).
+    // To replace a photo, give the new file a new name.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [
