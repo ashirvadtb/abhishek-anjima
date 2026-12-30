@@ -29,7 +29,8 @@ export default function CoupleSection() {
                 alt={`${wedding.groom} & ${wedding.bride}`}
                 fill
                 className="object-cover object-top"
-                quality={88}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={75}
               />
               {/* Subtle fade on right edge (into text area) */}
               <div

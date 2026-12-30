@@ -6,16 +6,23 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
+  LazyMotion,
   animate,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
 } from "framer-motion";
-import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { wedding } from "@/lib/config";
+
+// Loaded separately so they never delay the first screen
+const Lightbox = dynamic(() => import("yet-another-react-lightbox"), {
+  ssr: false,
+});
+const loadMotion = () => import("@/lib/motion").then((mod) => mod.default);
 
 type GalleryItem = (typeof wedding.gallery)[number];
 
@@ -94,7 +101,7 @@ function ProgressDot({
       }}
     >
       {active && !reduceMotion && (
-        <motion.span
+        <m.span
           key={paused ? "paused" : "run"}
           className="absolute inset-y-0 left-0 rounded-full"
           style={{ background: "var(--blush)" }}
@@ -132,6 +139,7 @@ export default function Gallery() {
   const [lightboxIdx, setLightboxIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
+  const [seen, setSeen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -162,7 +170,10 @@ export default function Gallery() {
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio > 0.25),
+      ([entry]) => {
+        setInView(entry.isIntersecting && entry.intersectionRatio > 0.25);
+        if (entry.isIntersecting) setSeen(true);
+      },
       { threshold: [0, 0.25, 0.5] }
     );
     io.observe(el);
@@ -219,6 +230,7 @@ export default function Gallery() {
   }
 
   return (
+    <LazyMotion features={loadMotion}>
     <section
       ref={sectionRef}
       id="gallery"
@@ -238,7 +250,7 @@ export default function Gallery() {
       />
 
       <div className="max-w-7xl mx-auto px-6 relative">
-        <motion.div
+        <m.div
           className="mb-10 md:mb-14"
           variants={headerVariants}
           initial="hidden"
@@ -252,7 +264,7 @@ export default function Gallery() {
           >
             Our Gallery
           </h2>
-          <motion.span
+          <m.span
             aria-hidden
             className="mt-5 block h-px origin-left"
             style={{
@@ -264,7 +276,7 @@ export default function Gallery() {
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: easeOut, delay: 0.25 }}
           />
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Coverflow stage */}
@@ -285,7 +297,7 @@ export default function Gallery() {
           perspective: "1400px",
         }}
       >
-        <motion.div
+        <m.div
           className="absolute inset-0 flex items-center justify-center"
           style={{ x: dragX, touchAction: "pan-y" }}
           drag="x"
@@ -313,7 +325,6 @@ export default function Gallery() {
               <CoverSlide
                 key={item.src}
                 item={item}
-                index={i}
                 offset={offset}
                 visible={visible}
                 isActive={isActive}
@@ -323,7 +334,7 @@ export default function Gallery() {
               />
             );
           })}
-        </motion.div>
+        </m.div>
 
         {/* Side fade masks */}
         <div
@@ -382,6 +393,7 @@ export default function Gallery() {
         </p>
       </div>
 
+      {(seen || lightboxOpen) && (
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}
@@ -414,7 +426,9 @@ export default function Gallery() {
           container: { backgroundColor: "rgba(20, 16, 14, 0.92)" },
         }}
       />
+      )}
     </section>
+    </LazyMotion>
   );
 }
 
@@ -448,7 +462,6 @@ function NavButton({
 
 function CoverSlide({
   item,
-  index,
   offset,
   visible,
   isActive,
@@ -457,7 +470,6 @@ function CoverSlide({
   onSelect,
 }: {
   item: GalleryItem;
-  index: number;
   offset: number;
   visible: boolean;
   isActive: boolean;
@@ -476,7 +488,7 @@ function CoverSlide({
   const z = 40 - abs * 10;
 
   return (
-    <motion.button
+    <m.button
       type="button"
       aria-hidden={!visible}
       tabIndex={isActive ? 0 : -1}
@@ -513,7 +525,7 @@ function CoverSlide({
           : { type: "spring", stiffness: 260, damping: 28, mass: 0.85 }
       }
     >
-      <motion.div
+      <m.div
         className="absolute inset-0"
         animate={
           reduceMotion
@@ -535,9 +547,8 @@ function CoverSlide({
           className="object-cover"
           sizes={PHOTO_SIZES}
           quality={PHOTO_QUALITY}
-          priority={index < 2}
         />
-      </motion.div>
+      </m.div>
 
       <div
         className="absolute inset-0 transition-opacity duration-500 pointer-events-none"
@@ -547,6 +558,6 @@ function CoverSlide({
             "linear-gradient(180deg, transparent 62%, rgba(20,16,14,0.22) 100%)",
         }}
       />
-    </motion.button>
+    </m.button>
   );
 }

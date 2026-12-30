@@ -62,6 +62,10 @@ h1, h2, h3, .serif {
   font-weight: 400;
 }
 
+.font-serif.italic {
+  font-family: var(--font-serif-italic), Georgia, serif;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--ivory-2); }

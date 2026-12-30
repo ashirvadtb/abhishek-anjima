@@ -149,5 +149,9 @@ export const wedding = {
 
   // Hero & cover photos
   heroImage: "/images/hero-picnic.jpg",
+  // Tiny blurred copy of heroImage, shown while the photo loads.
+  // Regenerate it if heroImage changes.
+  heroBlur:
+    "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoRABgAPuFWpk2opKOiN/qoARAcCUAYmwQ8CKemRDmjpZqj1jikqAD+7TxjKwHMr1JLsEeSD9XHM1EOujrARxQEbEhqGwyrqQRHvU8AxmujBTSOYqr3qHPUloMJPlioeaTQUt9JRp6wdjeswQtU0AAA",
   coupleImage: "/images/aa-12.jpg",
 };

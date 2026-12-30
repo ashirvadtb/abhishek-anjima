@@ -6,9 +6,18 @@ import { wedding } from "@/lib/config";
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
+});
+
+// Only used for small accents, so it must not hold up the first screen
+const cormorantItalic = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: "italic",
+  variable: "--font-serif-italic",
+  display: "swap",
+  preload: false,
 });
 
 const dmSans = DM_Sans({
@@ -71,7 +80,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${cormorantItalic.variable} ${dmSans.variable}`}>
       <head>
         {/* Explicit tags WhatsApp reads most reliably */}
         <meta property="og:image" content={OG_IMAGE} />

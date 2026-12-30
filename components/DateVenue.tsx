@@ -36,6 +36,12 @@ export default function DateVenue() {
   const mapEmbed = ev.mapEmbed || rv.mapEmbed;
   const mapLink = ev.mapEmbed ? ev.mapLink : rv.mapLink;
 
+  // Google Maps is heavy, so only load it when the visitor gets close to it
+  const { ref: mapRef, inView: mapNear } = useInView({
+    triggerOnce: true,
+    rootMargin: "300px 0px",
+  });
+
   // Phones and tablets get an .ics file, which opens in the installed calendar
   // app. Computers use the Google Calendar website.
   const [isPhone, setIsPhone] = useState(false);
@@ -322,9 +328,11 @@ export default function DateVenue() {
           {mapEmbed && (
           <Fade delay={200} className="h-full">
             <div
+              ref={mapRef}
               className="overflow-hidden border rounded-2xl shadow-lg h-full min-h-[440px] relative group"
               style={{ borderColor: "rgba(107,117,71,0.2)" }}
             >
+              {mapNear && (
               <iframe
                 src={mapEmbed}
                 className="w-full h-full min-h-[440px] border-none"
@@ -334,6 +342,7 @@ export default function DateVenue() {
                 allowFullScreen
                 style={{ filter: "none" }}
               />
+              )}
             </div>
             <a
               href={mapLink}

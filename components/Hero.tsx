@@ -93,7 +93,9 @@ export default function Hero() {
           fill
           className="object-cover object-[center_40%] md:object-[center_35%]"
           priority
-          quality={92}
+          quality={75}
+          placeholder="blur"
+          blurDataURL={wedding.heroBlur}
           sizes="100vw"
         />
         <div
